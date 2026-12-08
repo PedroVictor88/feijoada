@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de pedidos | Feijoada do Julio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--feijao:#2A1A1F;--feijao-2:#3B272D;--couve:#2F6B3F;--couve-2:#25573A;--laranja:#F08A24;--farofa:#EFE2C6;--suave:#6B5B5F;--linha:#E7DDD0;--erro:#B3261E;--raio:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;background:#F7F2EA;color:var(--feijao);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0}
+.topo{background:var(--feijao);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topo h1{font-size:1.3rem}
+.topo .sair{margin-left:auto;background:none;border:1.5px solid #6d5a60;color:#fff;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.teste{background:#FFF4E6;border:1.5px dashed var(--laranja);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.teste button{margin-left:auto}
+.login{max-width:380px;margin:60px auto;background:#fff;border-radius:var(--raio);padding:28px}
+.login h2{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 5px}
+input{width:100%;font:inherit;padding:.7em .85em;border:1.5px solid var(--linha);border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:700 .95rem "Nunito Sans",sans-serif;padding:.65em 1.1em;border-radius:99px;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn-verde{background:var(--couve);color:#fff}.btn-verde:hover{background:var(--couve-2)}
+.btn-lar{background:var(--laranja);color:var(--feijao)}
+.btn-linha{background:#fff;border-color:var(--linha);color:var(--feijao)}
+.btn-vermelho{background:#fff;border-color:#E6B4AE;color:var(--erro)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.erro{color:var(--erro);font-weight:700;min-height:1.2em}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.abas button{font:700 .95rem "Nunito Sans",sans-serif;padding:.5em 1.1em;border-radius:99px;border:1.5px solid var(--linha);background:#fff;cursor:pointer;color:var(--feijao)}
+.abas button[aria-pressed=true]{background:var(--feijao);color:#fff;border-color:var(--feijao)}
+.abas .n{display:inline-block;min-width:1.5em;padding:0 .4em;border-radius:99px;background:var(--laranja);color:var(--feijao);font-size:.8rem;margin-left:4px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.pedido{background:#fff;border-radius:var(--raio);padding:18px;border-top:5px solid var(--linha);display:flex;flex-direction:column;gap:8px}
+.pedido.recebido{border-top-color:var(--laranja);box-shadow:0 0 0 2px rgba(240,138,36,.35)}
+.pedido.aceito,.pedido.preparo,.pedido.saiu{border-top-color:var(--couve)}
+.pedido.cancelado,.pedido.recusado{border-top-color:var(--erro);opacity:.8}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cab h3{font-size:1.15rem}
+.selo{font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--farofa);white-space:nowrap}
+.selo.recebido{background:var(--laranja)}
+.selo.cancelado,.selo.recusado{background:#FDECEA;color:var(--erro)}
+.selo.entregue{background:#E3F1E6;color:var(--couve)}
+.meta{color:var(--suave);font-size:.9rem}
+.pedido ul{margin:0;padding-left:18px}
+.pedido .tot{font-weight:800}
+.pedido .obs{background:#FFF8EF;border-radius:8px;padding:6px 10px;font-size:.93rem}
+.pedido .motivo{color:var(--erro);font-weight:700;font-size:.93rem}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.vazio{color:var(--suave);text-align:center;padding:40px 0}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>🍲 Painel de pedidos</h1>
+  <span id="quem" class="meta" style="color:#CDBFC2"></span>
+  <button class="sair" id="sair" hidden>Sair</button>
+</header>
+
+<main class="wrap">
+  <div class="teste" id="aviso-teste" hidden>
+    <span><b>Modo de teste.</b> Os pedidos ficam salvos só neste navegador. Faça um pedido no site (no mesmo navegador) e ele aparece aqui. Para valer de verdade, configure o Firebase no arquivo <code>pedidos.js</code>.</span>
+    <button class="btn btn-linha" id="apagar-testes">Apagar pedidos de teste</button>
+  </div>
+
+  <form class="login" id="login" hidden>
+    <h2>Entrar no painel</h2>
+    <label for="email">E-mail</label><input type="email" id="email" autocomplete="username" required>
+    <label for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password" required>
+    <p class="erro" id="erro-login"></p>
+    <button class="btn btn-verde" style="width:100%">Entrar</button>
+  </form>
+
+  <section id="painel" hidden>
+    <div class="abas" id="abas">
+      <button data-f="ativos" aria-pressed="true">Em andamento <span class="n" id="n-ativos">0</span></button>
+      <button data-f="entregue" aria-pressed="false">Entregues</button>
+      <button data-f="cancelados" aria-pressed="false">Cancelados / recusados</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+
+<script src="pedidos.js"></script>
+<script>
+if (!window.Pedidos) {
+  document.querySelector("main").innerHTML = '<div class="login"><h2>Falta o arquivo pedidos.js</h2><p>O painel precisa do arquivo <b>pedidos.js</b> na mesma pasta do <b>admin.html</b>. Suba os dois juntos no GitHub (Add file → Upload files) e abra o painel pelo endereço do site, por exemplo <b>seusite.vercel.app/admin.html</b>.</p><p class="meta">Pela visualização do chat o painel não funciona, porque ela abre um arquivo sozinho.</p></div>';
+} else {
+const WHATSAPP_LOJA = "559884299219";
+const $ = s => document.querySelector(s);
+const brl = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const hora = t => new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const soDigitos = t => String(t || "").replace(/\D/g, "");
+const linkCliente = id => new URL("index.html?pedido=" + encodeURIComponent(id), location.href).href;
+
+/* Próximo passo de cada status */
+const PROXIMO = {
+  recebido: [{ para: "aceito", txt: "Aceitar pedido", cls: "btn-verde" }, { para: "recusado", txt: "Recusar", cls: "btn-vermelho", confirmar: "Recusar este pedido?" }],
+  aceito:   [{ para: "preparo", txt: "Começar preparo", cls: "btn-verde" }],
+  preparo:  [{ para: "saiu", txt: "Saiu para entrega", cls: "btn-verde" }],
+  saiu:     [{ para: "entregue", txt: "Marcar como entregue", cls: "btn-verde" }]
+};
+
+let filtro = "ativos", pedidos = [], conhecidos = null;
+
+function telefoneCliente(p){
+  let d = soDigitos(p.cliente && p.cliente.whatsapp);
+  if (d.length >= 10 && d.length <= 11) d = "55" + d;
+  return d;
+}
+function msgCliente(p){
+  return `Olá, ${p.cliente.nome}! Seu pedido nº ${p.numero} da Feijoada do Julio está: *${Pedidos.nomeStatus(p.status)}*. ${Pedidos.descStatus(p.status)}\nAcompanhe aqui: ${linkCliente(p.id)}`;
+}
+
+function desenhar(){
+  const grupos = {
+    ativos: pedidos.filter(p => !["entregue", "cancelado", "recusado"].includes(p.status)),
+    entregue: pedidos.filter(p => p.status === "entregue"),
+    cancelados: pedidos.filter(p => ["cancelado", "recusado"].includes(p.status))
+  };
+  $("#n-ativos").textContent = grupos.ativos.length;
+  const novos = grupos.ativos.filter(p => p.status === "recebido").length;
+  document.title = (novos ? `(${novos}) ` : "") + "Painel de pedidos | Feijoada do Julio";
+  const lista = grupos[filtro];
+  if (!lista.length) { $("#lista").innerHTML = `<p class="vazio">Nenhum pedido aqui por enquanto.</p>`; return; }
+  $("#lista").innerHTML = lista.map(p => {
+    const tel = telefoneCliente(p);
+    return `<article class="pedido ${p.status}">
+      <div class="cab"><h3>Nº ${esc(p.numero)}</h3><span class="selo ${p.status}">${esc(Pedidos.nomeStatus(p.status))}</span></div>
+      <div class="meta">Feito em ${hora(p.criadoEm)} | Entrega: ${esc(p.quando)}</div>
+      <div><b>${esc(p.cliente.nome)}</b> | ${tel ? `<a href="https://wa.me/${tel}" target="_blank" rel="noopener">${esc(p.cliente.whatsapp)}</a>` : esc(p.cliente.whatsapp)}</div>
+      <div>${esc(p.endereco.rua)}, ${esc(p.endereco.bairro)}, ${esc(p.endereco.cidade)}<br><span class="meta">${esc(p.endereco.local)}${p.endereco.referencia ? " | Ref.: " + esc(p.endereco.referencia) : ""}</span></div>
+      <ul>${p.itens.map(i => `<li>${i.qtd}x ${esc(i.nome)} (${brl(i.valor)})</li>`).join("")}</ul>
+      <div class="tot">${brl(p.total)} + entrega | ${esc(p.pagamento)}</div>
+      ${p.observacoes ? `<div class="obs">${esc(p.observacoes)}</div>` : ""}
+      ${p.status === "cancelado" ? `<div class="motivo">Cancelado pelo cliente${p.motivoCancelamento ? ": " + esc(p.motivoCancelamento) : ""}</div>` : ""}
+      <div class="acoes">
+        ${(PROXIMO[p.status] || []).map(a => `<button class="btn ${a.cls}" data-id="${esc(p.id)}" data-para="${a.para}" ${a.confirmar ? `data-confirmar="${a.confirmar}"` : ""}>${a.txt}</button>`).join("")}
+        ${tel ? `<a class="btn btn-linha" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(msgCliente(p))}">Avisar cliente</a>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+}
+
+$("#lista").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-para]"); if (!b) return;
+  if (b.dataset.confirmar && !confirm(b.dataset.confirmar)) return;
+  b.disabled = true;
+  try { await Pedidos.mudarStatus(b.dataset.id, b.dataset.para); }
+  catch (err) { alert("Não foi possível mudar o status: " + err.message); b.disabled = false; }
+});
+$("#abas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  filtro = b.dataset.f;
+  document.querySelectorAll("#abas button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  desenhar();
+});
+
+/* Som de aviso quando chega pedido novo */
+function bip(){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .25].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(.2, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + .2); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .2); });
+  } catch {}
+}
+
+let parar = () => {};
+function iniciarPainel(){
+  $("#login").hidden = true; $("#painel").hidden = false;
+  parar = Pedidos.ouvirTodos(lista => {
+    const ids = new Set(lista.map(p => p.id));
+    if (conhecidos && lista.some(p => !conhecidos.has(p.id) && p.status === "recebido")) bip();
+    conhecidos = ids; pedidos = lista; desenhar();
+  }, err => { $("#lista").innerHTML = `<p class="vazio">Erro ao carregar pedidos: ${esc(err.message)}</p>`; });
+}
+
+if (Pedidos.modoTeste) $("#aviso-teste").hidden = false;
+$("#apagar-testes").addEventListener("click", () => { if (confirm("Apagar todos os pedidos de teste?")) Pedidos.apagarTestes(); });
+
+Pedidos.aoMudarLogin(usuario => {
+  parar();
+  if (usuario) {
+    $("#quem").textContent = usuario.email || "";
+    $("#sair").hidden = Pedidos.modoTeste;
+    iniciarPainel();
+  } else {
+    $("#quem").textContent = ""; $("#sair").hidden = true;
+    $("#painel").hidden = true; $("#login").hidden = false;
+  }
+});
+$("#login").addEventListener("submit", async e => {
+  e.preventDefault(); $("#erro-login").textContent = "";
+  try { await Pedidos.entrar($("#email").value.trim(), $("#senha").value); }
+  catch { $("#erro-login").textContent = "E-mail ou senha incorretos."; }
+});
+$("#sair").addEventListener("click", () => Pedidos.sair());
+}
+</script>
+</body>
+</html>

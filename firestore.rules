@@ -1,0 +1,31 @@
+rules_version = '2';
+// Regras de segurança dos pedidos. Cole isto no Firebase: Firestore Database > Regras > Publicar.
+// TROQUE o e-mail abaixo pelo e-mail que você criou em Authentication (o do dono do painel).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function ehDono() {
+      return request.auth != null && request.auth.token.email == "SEU_EMAIL_AQUI@gmail.com";
+    }
+
+    match /pedidos/{id} {
+      // Cliente com o link do pedido consegue ver o próprio pedido. Só o dono lista todos.
+      allow get: if true;
+      allow list: if ehDono();
+
+      // Qualquer pessoa pode criar um pedido novo, sempre começando como "recebido".
+      allow create: if request.resource.data.status == "recebido"
+                    && request.resource.data.historico.size() == 1
+                    && request.resource.data.itens.size() > 0;
+
+      // O dono muda qualquer status. O cliente só pode CANCELAR, e só antes do preparo.
+      allow update: if ehDono()
+                    || (resource.data.status in ["recebido", "aceito"]
+                        && request.resource.data.status == "cancelado"
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                             .hasOnly(["status", "historico", "motivoCancelamento"]));
+
+      allow delete: if ehDono();
+    }
+  }
+}

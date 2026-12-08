@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feijoada do Julio | Buffet de feijoada para eventos em São Luís</title>
+<meta name="description" content="Buffet de feijoada para aniversários, casamentos e confraternizações em São Luís e região. Reserve sua data, peça delivery e fale com a gente pelo WhatsApp.">
+<meta name="theme-color" content="#2A1A1F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Feijoada do Julio | Buffet de feijoada">
+<meta property="og:description" content="Feijoada tradicional para o seu evento: buffet completo, eventos de empresa e kits delivery. Reserve pelo WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+
+<!-- Dados para o Google (aparecer melhor nas buscas) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "Feijoada do Julio",
+  "description": "Buffet de feijoada para eventos, eventos corporativos e kits delivery.",
+  "telephone": "+55 98 8429-9219",
+  "servesCuisine": "Brasileira",
+  "areaServed": "São Luís e Região Metropolitana",
+  "address": { "@type": "PostalAddress", "addressLocality": "São Luís", "addressRegion": "MA", "addressCountry": "BR" },
+  "sameAs": ["https://www.instagram.com/feijoadadojulio/", "https://facebook.com/feijoadadojulio"],
+  "url": "https://feijoadadojulio.pedizap.com.br/"
+}
+</script>
+
+<style>
+:root{
+  --feijao:#2A1A1F;      /* preto-arroxeado do feijão */
+  --feijao-2:#3B272D;
+  --couve:#2F6B3F;       /* verde da couve: ações e WhatsApp */
+  --couve-2:#25573A;
+  --laranja:#F08A24;     /* destaque */
+  --farofa:#EFE2C6;      /* blocos claros */
+  --branco:#FFFFFF;
+  --texto:#2A1A1F;
+  --suave:#6B5B5F;
+  --linha:#E7DDD0;
+  --raio:14px;
+  --sombra:0 12px 30px -12px rgba(42,26,31,.35);
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --corpo:"Nunito Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--corpo);font-size:17px;line-height:1.6;color:var(--texto);background:var(--branco);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.sec{padding:clamp(64px,9vw,110px) 0}
+.intro{max-width:62ch;color:var(--suave);font-size:1.08rem}
+.ico{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.ico.f{fill:currentColor;stroke:none}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:700 1rem var(--corpo);padding:.9em 1.5em;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-zap{background:var(--couve);color:#fff}
+.btn-zap:hover{background:var(--couve-2)}
+.btn-lar{background:var(--laranja);color:var(--feijao)}
+.btn-lar:hover{background:#ff9a36}
+.btn-linha{border-color:currentColor;background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.marca{display:flex;align-items:center;gap:.5em;font:800 1.35rem var(--display);text-decoration:none;color:var(--feijao)}
+.marca .ico{color:var(--laranja);width:1.5em;height:1.5em}
+.menu{display:flex;align-items:center;gap:26px}
+.menu a{text-decoration:none;font-weight:600;color:var(--suave)}
+.menu a:hover,.menu a.ativo{color:var(--feijao)}
+.menu a.ativo{box-shadow:0 2px 0 var(--laranja)}
+.menu .btn{color:#fff;padding:.6em 1.15em}
+.abrir-menu{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--feijao)}
+.abrir-menu .ico{width:28px;height:28px}
+@media (max-width:920px){
+  .abrir-menu{display:block}
+  .menu{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:10px 20px 22px;border-bottom:1px solid var(--linha);box-shadow:var(--sombra);display:none}
+  .menu.aberto{display:flex}
+  .menu a{padding:14px 4px;border-bottom:1px solid var(--linha)}
+  .menu a.ativo{box-shadow:none}
+  .menu .btn{margin-top:16px;border:0}
+}
+
+/* Hero */
+.hero{background:var(--feijao);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:clamp(48px,7vw,90px) 0}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:800;margin-bottom:.35em}
+.hero p.lead{font-size:1.2rem;color:#E8DCDD;max-width:46ch;margin-bottom:1.6em}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-linha{color:#fff}
+.fatos{display:flex;flex-wrap:wrap;gap:10px 28px;margin:2.2em 0 0;padding:0;list-style:none;color:#E8DCDD}
+.fatos strong{display:block;font:800 1.7rem var(--display);color:var(--laranja)}
+.hero-foto{position:relative;border-radius:220px 220px var(--raio) var(--raio);background:var(--feijao-2)}
+img.quebrada{visibility:hidden}
+.hero-foto{overflow:hidden;height:min(540px,68vh)}
+.selo{position:absolute;left:16px;bottom:24px;background:var(--laranja);color:var(--feijao);font:800 1rem/1.15 var(--display);padding:16px 18px;border-radius:var(--raio);box-shadow:var(--sombra);max-width:190px;transform:rotate(-4deg)}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-foto{height:auto;aspect-ratio:5/4;border-radius:160px 160px var(--raio) var(--raio)}
+}
+
+/* Eventos */
+.eventos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:36px}
+.evento{display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border:1.5px solid var(--linha);border-radius:var(--raio);background:#fff;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.evento:hover{border-color:var(--laranja);background:#FFF8EF}
+.evento b{font:600 1.15rem var(--display)}
+.evento span{color:var(--suave);font-size:.95rem}
+.evento em{font-style:normal;color:var(--couve);font-weight:700;font-size:.9rem;margin-top:auto}
+
+/* Serviços */
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.servico{background:#fff;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column}
+.servico .arte{height:210px}
+.servico div{padding:24px;display:flex;flex-direction:column;flex:1}
+.servico p{color:var(--suave)}
+.servico ul{list-style:none;padding:0;margin:0 0 1.2em}
+.servico li{display:flex;gap:.5em;align-items:center}
+.servico li .ico{color:var(--couve)}
+.servico .tag{align-self:flex-start;background:var(--laranja);color:var(--feijao);font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.servico a{margin-top:auto;font-weight:700;color:var(--couve);text-decoration:none}
+@media (max-width:900px){.servicos{grid-template-columns:1fr}}
+
+/* Como funciona */
+.passos-sec{background:var(--farofa)}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:40px 0 0;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;border-top:3px solid var(--feijao);padding-top:18px}
+.passos li::before{content:counter(p);font:800 2.4rem/1 var(--display);color:var(--laranja);display:block;margin-bottom:8px}
+.passos h3{margin-bottom:.3em}
+.passos p{color:#5a4a4e;margin:0}
+@media (max-width:860px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.passos{grid-template-columns:1fr}}
+
+/* Cardápio */
+.cardapio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start;margin-top:40px}
+.ingred h3{display:flex;align-items:center;gap:.4em;margin-top:1.2em}
+.ingred h3:first-child{margin-top:0}
+.ingred ul{list-style:none;padding:0;margin:0}
+.ingred li{padding:10px 0;border-bottom:1px dashed var(--linha)}
+.ingred li b{display:block}
+.ingred li span{color:var(--suave);font-size:.95rem}
+.nota{color:var(--suave);font-size:.95rem;font-style:italic;margin-top:1.2em}
+.pedido{background:var(--feijao);color:#fff;border-radius:var(--raio);padding:28px;position:sticky;top:90px}
+.pedido h3{font-size:1.5rem}
+.pedido .sub{color:#CDBFC2;font-size:.95rem}
+.abas{display:flex;gap:6px;background:var(--feijao-2);padding:5px;border-radius:99px;margin:16px 0 8px}
+.abas button{flex:1;background:none;border:0;color:#CDBFC2;font:700 .95rem var(--corpo);padding:.6em;border-radius:99px;cursor:pointer}
+.abas button[aria-selected="true"]{background:var(--laranja);color:var(--feijao)}
+.itens{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--feijao-2)}
+.item b{display:block}
+.item small{color:#CDBFC2;font-size:.88rem}
+.item .preco{font-weight:700;white-space:nowrap}
+.qtd{display:flex;align-items:center;gap:6px}
+.qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid #6d5a60;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.qtd button:hover{border-color:var(--laranja);color:var(--laranja)}
+.qtd output{min-width:1.4em;text-align:center;font-weight:700}
+.tag-mini{display:inline-block;background:var(--laranja);color:var(--feijao);font-size:.72rem;font-weight:700;padding:0 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.calc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px;font-size:.95rem;color:#CDBFC2}
+.calc input{width:80px;padding:.45em .6em;border-radius:8px;border:1px solid #6d5a60;background:var(--feijao-2);color:#fff;font:inherit}
+.calc button{background:none;border:1.5px solid #6d5a60;color:#fff;border-radius:99px;padding:.4em .9em;font:600 .9rem var(--corpo);cursor:pointer}
+.calc button:hover{border-color:var(--laranja)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;font:800 1.5rem var(--display)}
+.total span{font:600 .95rem var(--corpo);color:#CDBFC2}
+.pedido .btn{width:100%}
+.pedido .link-ext{display:block;text-align:center;margin-top:14px;color:#CDBFC2;font-size:.95rem}
+@media (max-width:900px){.cardapio-grid{grid-template-columns:minmax(0,1fr)}.pedido{position:static}}
+
+/* Galeria */
+.galeria-sec{background:#F7F2EA}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.midia{position:relative;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:var(--raio);overflow:hidden;background:#fff}
+.arte{display:block;width:100%;height:100%}
+.midia .arte{aspect-ratio:4/3;height:auto;transition:transform .5s}
+.midia:hover .arte{transform:scale(1.04)}
+.midia{box-shadow:0 1px 0 var(--linha)}
+.midia .leg{padding:14px 16px}
+.midia .leg b{display:block;font:600 1.1rem var(--display)}
+.midia .leg span{color:var(--suave);font-size:.93rem}
+@media (max-width:900px){.galeria{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.galeria{grid-template-columns:1fr}}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(960px,94vw);max-height:92vh;overflow:visible}
+.lightbox::backdrop{background:rgba(20,10,14,.92)}
+.lightbox .arte{width:min(900px,90vw);height:auto;aspect-ratio:4/3;max-height:80vh;border-radius:var(--raio)}
+.lightbox p{color:#fff;text-align:center;font:600 1.15rem var(--display);margin:14px 0 0}
+.lightbox .fechar{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--feijao);cursor:pointer;display:grid;place-items:center}
+
+/* Depoimentos */
+
+/* Reserva */
+.reserva-sec{background:var(--feijao);color:#fff}
+.reserva-sec .intro{color:#CDBFC2}
+.reserva-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;margin-top:36px;align-items:start}
+.canais{display:grid;gap:12px}
+.canal{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--raio);background:var(--feijao-2);text-decoration:none;transition:background .2s}
+.canal:hover{background:#4a343b}
+.canal .ico{width:30px;height:30px}
+.canal b{display:block}
+.canal span{font-size:.92rem;color:#CDBFC2}
+.canal.zap{background:var(--couve)}
+.canal.zap:hover{background:var(--couve-2)}
+.canal.zap span{color:#DDEFE1}
+.info{margin-top:24px;color:#CDBFC2;font-size:.97rem}
+.info p{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.info .ico{margin-top:3px;color:var(--laranja)}
+form.cartao{background:#fff;color:var(--texto);border-radius:var(--raio);padding:clamp(22px,4vw,36px)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:600 1.2rem var(--display);margin-bottom:12px;padding:0}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campos .cheio{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:5px}
+label small{font-weight:400;color:var(--suave)}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.7em .85em;border:1.5px solid var(--linha);border-radius:10px;background:#fff;color:var(--texto)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(240,138,36,.25)}
+textarea{resize:vertical;min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600;font-size:.95rem;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:.5em 1em;border:1.5px solid var(--linha);border-radius:99px;transition:all .15s}
+.chips input:checked+span{background:var(--feijao);color:#fff;border-color:var(--feijao)}
+.chips input:focus-visible+span{outline:3px solid var(--laranja);outline-offset:2px}
+.aviso{font-size:.9rem;color:var(--suave);margin:6px 0 0}
+.erro{color:#B3261E;font-weight:700;font-size:.92rem;margin:0 0 12px;min-height:1em}
+form.cartao .btn{width:100%;font-size:1.05rem}
+@media (max-width:900px){.reserva-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.campos{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:820px;margin-top:32px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:600 1.15rem var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico{transition:transform .2s;color:var(--laranja)}
+.faq details[open] summary .ico{transform:rotate(180deg)}
+.faq details p{color:var(--suave);margin:0 0 20px;max-width:68ch}
+
+/* Rodapé */
+footer{background:#1E1216;color:#CDBFC2;padding:56px 0 28px;font-size:.97rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:32px}
+footer h4{color:#fff;font:600 1.05rem var(--display);margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--laranja)}
+footer .marca{color:#fff;margin-bottom:12px}
+.redes{display:flex;gap:10px;margin-top:14px}
+.redes a{width:42px;height:42px;border-radius:50%;background:#2f2125;display:grid;place-items:center}
+.copy{border-top:1px solid #2f2125;margin-top:40px;padding-top:20px;text-align:center;font-size:.9rem}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+/* WhatsApp flutuante + aviso */
+.zap-flutuante{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--couve);color:#fff;display:grid;place-items:center;box-shadow:var(--sombra);transition:transform .2s}
+.zap-flutuante:hover{transform:scale(1.08)}
+.zap-flutuante .ico{width:32px;height:32px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:50;background:var(--feijao);color:#fff;padding:14px 20px;border-radius:12px;box-shadow:var(--sombra);transition:transform .3s,visibility .3s;max-width:92vw;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+.modo{margin:0 0 16px;max-width:460px}
+.resumo{border:1.5px dashed var(--linha);border-radius:10px;padding:12px 14px;font-size:.97rem}
+.resumo ul{list-style:none;margin:0;padding:0}
+.resumo li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.resumo .tot{border-top:1px solid var(--linha);margin-top:6px;padding-top:6px;font-weight:800}
+.resumo .vazio{color:var(--suave);margin:0}
+.alterar{display:inline-block;margin-top:10px;font-weight:700;color:var(--couve)}
+.chips input[type=radio]+span{cursor:pointer}
+.pronto{border:0;border-radius:var(--raio);padding:30px 26px 24px;width:min(460px,92vw);box-shadow:var(--sombra)}
+.pronto::backdrop{background:rgba(20,10,14,.7)}
+.pronto h3{font-size:1.5rem;margin-right:40px}
+.pronto p{color:var(--suave)}
+.pronto-acoes{display:grid;gap:10px;margin-top:6px}
+.pronto .btn-linha{color:var(--feijao)}
+.fechar-pronto{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#F3EEE6;cursor:pointer;display:grid;place-items:center;color:var(--feijao)}
+.etapas{list-style:none;margin:18px 0 8px;padding:0}
+.etapas li{position:relative;padding:0 0 18px 34px;color:var(--suave)}
+.etapas li::before{content:"";position:absolute;left:6px;top:4px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--linha);background:#fff}
+.etapas li::after{content:"";position:absolute;left:13px;top:22px;bottom:2px;width:2px;background:var(--linha)}
+.etapas li:last-child::after{display:none}
+.etapas li.feita{color:var(--texto)}
+.etapas li.feita::before{background:var(--couve);border-color:var(--couve)}
+.etapas li.feita::after{background:var(--couve)}
+.etapas li.atual{color:var(--texto);font-weight:800}
+.etapas li.atual::before{background:var(--laranja);border-color:var(--laranja);box-shadow:0 0 0 5px rgba(240,138,36,.25)}
+.etapas small{display:block;font-weight:400;color:var(--suave)}
+.etapas.encerrado li{opacity:.45}
+.acomp-desc{font-weight:700;color:var(--feijao)!important;background:#FFF4E6;border-radius:10px;padding:10px 12px}
+.acomp-desc.ruim{background:#FDECEA;color:#B3261E!important}
+.acomp-itens{margin:8px 0 14px;font-size:.95rem}
+.acomp-itens summary{cursor:pointer;font-weight:700;color:var(--couve)}
+.acomp-itens ul{padding-left:18px;margin:8px 0}
+.cancelar{width:100%;color:#B3261E!important;border-color:#E6B4AE}
+.cancelar-sim{background:#B3261E;color:#fff}
+.acomp-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.barra-pedido{position:fixed;left:18px;bottom:18px;right:90px;max-width:420px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--feijao);color:#fff;border:0;border-radius:99px;padding:12px 18px;font:600 .95rem var(--corpo);box-shadow:var(--sombra);cursor:pointer;text-align:left}
+.barra-pedido b{margin-left:auto;color:var(--laranja);white-space:nowrap}
+.barra-pedido .ponto{width:10px;height:10px;border-radius:50%;background:var(--laranja);flex:none;animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Ícones (desenhados aqui mesmo, sem depender de site externo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M3 10h18M5 10v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6M1.5 10h3M19.5 10h3M9 7c0-1.2 1-1.6 1-3M14 7c0-1.2 1-1.6 1-3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c.2 3 3.4 6.2 6.4 6.4l1.1-1.6-2.1-1-1 .9c-1-.5-2.2-1.7-2.7-2.7l.9-1-1-2.1z" class="f" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" style="fill:currentColor"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M15.5 3H13a4 4 0 0 0-4 4v3H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7.5a1 1 0 0 1 1-1h2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" style="fill:currentColor"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <!-- ===== Ilustrações (desenhadas para este site, livres de direitos autorais) ===== -->
+  <symbol id="ill-prato" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="400" fill="#7A4A30"/>
+    <g stroke="#6A3F28" stroke-width="3"><path d="M0 80h400M0 170h400M0 260h400M0 350h400"/></g>
+    <g fill="none" stroke="#8A5838" stroke-width="2"><path d="M30 120q40-14 80 0M250 300q50-16 100 0M280 30q40-12 80 0M40 310q30-10 60 0"/></g>
+    <g id="laranja-fatia">
+      <circle cx="52" cy="352" r="38" fill="#F08A24"/><circle cx="52" cy="352" r="31" fill="#F7A94D"/>
+      <g stroke="#FFE2B8" stroke-width="2.5"><path d="M52 321v62M21 352h62M30 330l44 44M74 330l-44 44"/></g>
+      <circle cx="52" cy="352" r="5" fill="#FFE2B8"/>
+    </g>
+    <use href="#laranja-fatia" transform="translate(300 -295)"/>
+    <g transform="translate(200 200) scale(1.18) translate(-200 -150)">
+      <ellipse cx="208" cy="160" rx="128" ry="126" fill="#000" opacity=".25"/>
+      <circle cx="200" cy="150" r="125" fill="#E6E0D7"/><circle cx="200" cy="150" r="106" fill="#FBFAF7"/>
+      <path d="M200 52C262 50 302 96 302 150c0 55-40 96-97 96-15-35-20-65-5-95 10-30-5-65 0-99z" fill="#2A1A1F"/>
+      <g fill="#4A2C33"><ellipse cx="222" cy="80" rx="7" ry="4"/><ellipse cx="280" cy="128" rx="7" ry="4" transform="rotate(30 280 128)"/><ellipse cx="250" cy="232" rx="7" ry="4"/><ellipse cx="288" cy="190" rx="6" ry="4" transform="rotate(-20 288 190)"/><ellipse cx="214" cy="180" rx="6" ry="4"/><ellipse cx="245" cy="70" rx="6" ry="4" transform="rotate(20 245 70)"/></g>
+      <rect x="232" y="92" width="30" height="20" rx="6" fill="#8C3A2B"/><rect x="236" y="96" width="22" height="4" rx="2" fill="#A9533F"/>
+      <rect x="208" y="128" width="34" height="16" rx="7" fill="#7A3324" transform="rotate(-12 225 136)"/>
+      <circle cx="268" cy="168" r="14" fill="#A84A35"/><circle cx="268" cy="168" r="10" fill="#C46B4E"/><g fill="#E7A07F"><circle cx="264" cy="165" r="1.6"/><circle cx="271" cy="171" r="1.6"/><circle cx="270" cy="163" r="1.4"/></g>
+      <circle cx="230" cy="208" r="12" fill="#A84A35"/><circle cx="230" cy="208" r="8.5" fill="#C46B4E"/><g fill="#E7A07F"><circle cx="227" cy="206" r="1.5"/><circle cx="233" cy="210" r="1.5"/></g>
+      <rect x="258" y="205" width="24" height="15" rx="5" fill="#8C3A2B" transform="rotate(18 270 212)"/>
+      <path d="M106 96c16-28 70-34 90-12 6 26-4 56-30 61-36 4-66-18-60-49z" fill="#fff" stroke="#E8E2D6" stroke-width="2"/>
+      <g fill="#EEE8DC"><ellipse cx="130" cy="95" rx="4" ry="2"/><ellipse cx="150" cy="82" rx="4" ry="2" transform="rotate(30 150 82)"/><ellipse cx="170" cy="110" rx="4" ry="2"/><ellipse cx="140" cy="122" rx="4" ry="2" transform="rotate(-30 140 122)"/><ellipse cx="180" cy="90" rx="4" ry="2"/><ellipse cx="160" cy="130" rx="4" ry="2" transform="rotate(20 160 130)"/><ellipse cx="122" cy="112" rx="4" ry="2"/></g>
+      <g fill="none" stroke-linecap="round"><path d="M98 160c20-6 40 4 54 0M96 178c22-8 44 6 60-2M104 196c18-4 34 6 48 2M112 212c16-4 30 4 40 0" stroke="#2F6B3F" stroke-width="11"/><path d="M100 160c18-4 34 2 50 0M98 178c20-6 40 4 56-2M106 196c16-3 30 4 44 2" stroke="#4E8F5B" stroke-width="3"/></g>
+      <path d="M160 198c18-14 44-6 44 16 0 24-28 34-48 24-14-8-12-30 4-40z" fill="#E3C48A"/>
+      <g fill="#C79E5C"><circle cx="172" cy="210" r="2"/><circle cx="186" cy="204" r="2"/><circle cx="192" cy="222" r="2"/><circle cx="168" cy="228" r="2"/><circle cx="180" cy="232" r="2"/><circle cx="196" cy="212" r="1.6"/><circle cx="176" cy="218" r="1.6"/></g>
+    </g>
+  </symbol>
+
+  <symbol id="ill-buffet" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="#EFE2C6"/>
+    <g fill="#E4D3B0"><rect x="0" y="0" width="400" height="10"/><rect x="0" y="40" width="400" height="4"/></g>
+    <path d="M0 18q50 30 100 0t100 0 100 0 100 0" fill="none" stroke="#6B5B5F" stroke-width="2"/>
+    <g><path d="M20 24l12 22 12-22z" fill="#F08A24"/><path d="M70 30l12 22 12-22z" fill="#2F6B3F"/><path d="M120 24l12 22 12-22z" fill="#C46B4E"/><path d="M170 30l12 22 12-22z" fill="#F08A24"/><path d="M220 24l12 22 12-22z" fill="#2F6B3F"/><path d="M270 30l12 22 12-22z" fill="#C46B4E"/><path d="M320 24l12 22 12-22z" fill="#F08A24"/><path d="M366 30l12 22 12-22z" fill="#2F6B3F"/></g>
+    <rect x="0" y="196" width="400" height="104" fill="#2A1A1F"/>
+    <rect x="0" y="184" width="400" height="16" fill="#FFFFFF"/>
+    <g id="rechaud">
+      <rect x="35" y="172" width="100" height="10" rx="3" fill="#8E949C"/>
+      <rect x="30" y="134" width="110" height="40" rx="7" fill="#C9CDD3"/><rect x="34" y="140" width="102" height="5" rx="2" fill="#E6E9EC"/>
+      <path d="M33 134Q85 74 137 134z" fill="#DCE0E5" stroke="#B5BBC3" stroke-width="2"/>
+      <path d="M58 118q27-26 54 0" fill="none" stroke="#F4F6F8" stroke-width="4" stroke-linecap="round"/>
+      <rect x="77" y="92" width="16" height="8" rx="4" fill="#8E949C"/>
+    </g>
+    <use href="#rechaud" transform="translate(230 0)"/>
+    <rect x="145" y="172" width="110" height="10" rx="3" fill="#8E949C"/>
+    <rect x="140" y="134" width="120" height="40" rx="7" fill="#C9CDD3"/><rect x="144" y="140" width="112" height="5" rx="2" fill="#E6E9EC"/>
+    <ellipse cx="200" cy="135" rx="56" ry="11" fill="#2A1A1F"/>
+    <g fill="#A84A35"><circle cx="182" cy="133" r="5"/><circle cx="214" cy="137" r="5"/><rect x="194" y="128" width="12" height="7" rx="3" fill="#8C3A2B"/></g>
+    <path d="M222 134l30-46" stroke="#8E949C" stroke-width="6" stroke-linecap="round"/><ellipse cx="220" cy="136" rx="10" ry="5" fill="#8E949C"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M182 118q-8-12 0-24t0-24"/><path d="M204 114q-8-12 0-24t0-24"/></g>
+    <g fill="#fff"><rect x="62" y="206" width="46" height="20" rx="3"/><rect x="177" y="206" width="46" height="20" rx="3"/><rect x="292" y="206" width="46" height="20" rx="3"/></g>
+    <g fill="#F08A24"><path d="M78 196q7-12 7-2t7 2q0 8-7 8t-7-8z"/><path d="M308 196q7-12 7-2t7 2q0 8-7 8t-7-8z"/></g>
+  </symbol>
+
+  <symbol id="ill-evento" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="#3B272D"/>
+    <path d="M-10 30q105 50 210 0t210 0" fill="none" stroke="#6D5A60" stroke-width="2"/>
+    <g fill="#FFD27A"><circle cx="30" cy="44" r="5"/><circle cx="75" cy="53" r="5"/><circle cx="120" cy="52" r="5"/><circle cx="160" cy="42" r="5"/><circle cx="240" cy="42" r="5"/><circle cx="282" cy="52" r="5"/><circle cx="326" cy="53" r="5"/><circle cx="370" cy="44" r="5"/></g>
+    <g fill="#FFD27A" opacity=".18"><circle cx="75" cy="53" r="14"/><circle cx="160" cy="42" r="14"/><circle cx="282" cy="52" r="14"/><circle cx="370" cy="44" r="14"/></g>
+    <g>
+      <rect x="28" y="138" width="50" height="80" rx="25" fill="#F08A24"/><circle cx="53" cy="118" r="18" fill="#8D5A3B"/><path d="M36 112q17-20 34 0q-4-18-17-18t-17 18z" fill="#2A1A1F"/>
+      <rect x="98" y="130" width="52" height="88" rx="26" fill="#2F6B3F"/><circle cx="124" cy="108" r="19" fill="#E0B48C"/><path d="M104 104q20-26 40 0q2 18-4 22q0-24-16-26t-16 26q-6-4-4-22z" fill="#5E3B28"/>
+      <rect x="172" y="142" width="50" height="76" rx="25" fill="#EFE2C6"/><circle cx="197" cy="122" r="18" fill="#5E3B28"/><circle cx="197" cy="104" r="10" fill="#2A1A1F"/>
+      <rect x="244" y="134" width="52" height="84" rx="26" fill="#C46B4E"/><circle cx="270" cy="113" r="19" fill="#C58C62"/><path d="M251 108q19-22 38 0q-2-20-19-20t-19 20z" fill="#7A4A30"/>
+      <rect x="318" y="140" width="50" height="78" rx="25" fill="#4E8F5B"/><circle cx="343" cy="120" r="18" fill="#A06A45"/><path d="M326 116q17-20 34 0q-4-16-17-16t-17 16z" fill="#2A1A1F"/>
+    </g>
+    <rect x="0" y="206" width="400" height="16" fill="#FFFFFF"/>
+    <rect x="0" y="222" width="400" height="78" fill="#E0CFA9"/>
+    <g fill="#E8E2D6"><ellipse cx="55" cy="206" rx="26" ry="6"/><ellipse cx="124" cy="206" rx="26" ry="6"/><ellipse cx="276" cy="206" rx="26" ry="6"/><ellipse cx="345" cy="206" rx="26" ry="6"/></g>
+    <path d="M160 176h80v20a40 14 0 0 1-80 0z" fill="#2A1A1F"/><ellipse cx="200" cy="176" rx="40" ry="8" fill="#4A2C33"/><rect x="190" y="160" width="20" height="8" rx="4" fill="#4A2C33"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M190 150q-6-10 0-20t0-20"/><path d="M210 150q-6-10 0-20t0-20"/></g>
+    <g fill="#FFD27A" opacity=".9"><rect x="86" y="186" width="10" height="20" rx="2"/><rect x="306" y="186" width="10" height="20" rx="2"/><rect x="236" y="186" width="10" height="20" rx="2"/></g>
+  </symbol>
+
+  <symbol id="ill-panela" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="#F08A24"/>
+    <circle cx="330" cy="60" r="90" fill="#F7A94D" opacity=".6"/>
+    <rect x="0" y="232" width="400" height="68" fill="#7A4A30"/><path d="M0 232h400" stroke="#6A3F28" stroke-width="4"/>
+    <ellipse cx="170" cy="238" rx="110" ry="12" fill="#000" opacity=".2"/>
+    <path d="M80 150h180v34c0 34-40 54-90 54s-90-20-90-54z" fill="#8A4A2B"/>
+    <path d="M86 196c20 22 148 22 168 0" fill="none" stroke="#A65A35" stroke-width="4"/>
+    <rect x="58" y="156" width="30" height="14" rx="7" fill="#8A4A2B"/><rect x="252" y="156" width="30" height="14" rx="7" fill="#8A4A2B"/>
+    <ellipse cx="170" cy="150" rx="94" ry="18" fill="#A65A35"/><ellipse cx="170" cy="150" rx="80" ry="12" fill="#2A1A1F"/>
+    <g fill="#A84A35"><circle cx="140" cy="149" r="6"/><circle cx="196" cy="152" r="6"/><rect x="160" y="144" width="16" height="8" rx="3" fill="#8C3A2B"/><circle cx="222" cy="147" r="4"/></g>
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M140 124q-9-14 0-28t0-28"/><path d="M170 120q-9-14 0-28t0-28"/><path d="M200 124q-9-14 0-28t0-28"/></g>
+    <rect x="286" y="150" width="88" height="86" rx="10" fill="#2F6B3F"/><rect x="286" y="150" width="88" height="18" rx="9" fill="#25573A"/>
+    <path d="M304 150v-18a26 22 0 0 1 52 0v18" fill="none" stroke="#25573A" stroke-width="6"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M306 192h48M310 192v12a10 10 0 0 0 10 10h20a10 10 0 0 0 10-10v-12M318 184c0-4 3-5 3-9M338 184c0-4 3-5 3-9"/></g>
+  </symbol>
+
+  <symbol id="ill-acomp" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="#7A4A30"/>
+    <g stroke="#6A3F28" stroke-width="3"><path d="M0 75h400M0 150h400M0 225h400"/></g>
+    <g fill="#000" opacity=".22"><circle cx="114" cy="84" r="62"/><circle cx="294" cy="84" r="62"/><circle cx="114" cy="224" r="62"/><circle cx="294" cy="224" r="62"/></g>
+    <g fill="#E6E0D7"><circle cx="108" cy="78" r="60"/><circle cx="288" cy="78" r="60"/><circle cx="108" cy="218" r="60"/><circle cx="288" cy="218" r="60"/></g>
+    <circle cx="108" cy="78" r="48" fill="#fff"/>
+    <g fill="#EEE8DC"><ellipse cx="90" cy="64" rx="5" ry="2.5"/><ellipse cx="112" cy="56" rx="5" ry="2.5" transform="rotate(30 112 56)"/><ellipse cx="126" cy="80" rx="5" ry="2.5"/><ellipse cx="98" cy="92" rx="5" ry="2.5" transform="rotate(-30 98 92)"/><ellipse cx="118" cy="104" rx="5" ry="2.5"/><ellipse cx="84" cy="80" rx="5" ry="2.5" transform="rotate(20 84 80)"/><ellipse cx="132" cy="62" rx="5" ry="2.5"/></g>
+    <circle cx="288" cy="78" r="48" fill="#E3C48A"/>
+    <g fill="#C79E5C"><circle cx="270" cy="64" r="2.5"/><circle cx="292" cy="56" r="2.5"/><circle cx="306" cy="78" r="2.5"/><circle cx="280" cy="96" r="2.5"/><circle cx="300" cy="102" r="2.5"/><circle cx="262" cy="84" r="2.5"/><circle cx="312" cy="60" r="2"/><circle cx="288" cy="80" r="2"/></g>
+    <g fill="#8C3A2B"><rect x="276" y="70" width="8" height="5" rx="2"/><rect x="296" y="88" width="8" height="5" rx="2"/></g>
+    <circle cx="108" cy="218" r="48" fill="#2F6B3F"/>
+    <g fill="none" stroke="#4E8F5B" stroke-width="4" stroke-linecap="round"><path d="M74 200q20-8 40 0t28 2M70 218q24-8 48 0t26 0M76 236q20-8 40 0t24 2"/></g>
+    <g fill="#F4F1EC"><circle cx="90" cy="210" r="2"/><circle cx="122" cy="226" r="2"/><circle cx="104" cy="244" r="2"/></g>
+    <circle cx="288" cy="218" r="48" fill="#fff"/>
+    <g id="fatia-mini"><circle cx="270" cy="204" r="20" fill="#F08A24"/><circle cx="270" cy="204" r="16" fill="#F7A94D"/><g stroke="#FFE2B8" stroke-width="2"><path d="M270 188v32M254 204h32M259 193l22 22M281 193l-22 22"/></g></g>
+    <use href="#fatia-mini" transform="translate(34 6)"/><use href="#fatia-mini" transform="translate(10 32)"/>
+  </symbol>
+
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 1 2-2h13v2"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a href="#inicio" class="marca"><svg class="ico"><use href="#i-pot"/></svg>Feijoada do Julio</a>
+    <button class="abrir-menu" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#eventos">Eventos</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#meu-pedido" id="nav-meu-pedido" hidden>Meu pedido</a>
+      <a href="#reserva" class="btn btn-zap"><svg class="ico"><use href="#i-cal"/></svg>Reservar data</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Feijoada de verdade para o seu evento.</h1>
+      <p class="lead">Buffet completo, eventos de empresa e kits delivery em São Luís e região. Você escolhe a data, a gente leva a feijoada, a estrutura e a equipe.</p>
+      <div class="acoes">
+        <a href="#reserva" class="btn btn-lar"><svg class="ico"><use href="#i-cal"/></svg>Reservar meu evento</a>
+        <a href="#cardapio" class="btn btn-linha">Pedir delivery</a>
+      </div>
+      <ul class="fatos">
+        <li><strong>Sáb, dom e feriados</strong>dias de evento</li>
+      </ul>
+    </div>
+    <div class="hero-foto">
+      <svg class="arte" role="img" aria-label="Ilustração de um prato de feijoada com arroz, couve, farofa e laranja"><use href="#ill-prato"/></svg>
+      <div class="selo">Feijoada, arroz, couve, farofa e laranja</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS E SERVIÇOS -->
+<section class="sec" id="eventos">
+  <div class="wrap">
+    <h2>Que festa você vai fazer?</h2>
+    <p class="intro">Toque no tipo de evento e já abrimos o pedido de reserva com ele preenchido. De reunião de família a confraternização de empresa, adaptamos a estrutura ao tamanho da festa.</p>
+    <div class="eventos">
+      <button class="evento" data-evento="Aniversário"><b>Aniversário</b><span>Do almoço em família à festa grande.</span><em>Reservar</em></button>
+      <button class="evento" data-evento="Casamento"><b>Casamento</b><span>Recepção ou almoço do dia seguinte.</span><em>Reservar</em></button>
+      <button class="evento" data-evento="Confraternização de empresa"><b>Empresa</b><span>Confraternização com nota para CNPJ.</span><em>Reservar</em></button>
+      <button class="evento" data-evento="Feijoada com samba"><b>Feijoada com samba</b><span>Sábado de roda, amigos e panela cheia.</span><em>Reservar</em></button>
+      <button class="evento" data-evento="Batizado / chá / formatura"><b>Batizado, chá ou formatura</b><span>Comemorações em casa ou no salão.</span><em>Reservar</em></button>
+    </div>
+
+    <div class="servicos" id="servicos">
+      <article class="servico">
+        <svg class="arte" role="img" aria-label="Ilustração de buffet com rechauds"><use href="#ill-buffet"/></svg>
+        <div>
+          <h3>Buffet completo</h3>
+          <p>Na sua casa ou no salão. Levamos rechauds, louças, acompanhamentos (arroz, couve, farofa e laranja) e equipe treinada.</p>
+          <ul><li><svg class="ico"><use href="#i-check"/></svg>A partir de 30 pessoas</li><li><svg class="ico"><use href="#i-check"/></svg>Garçons inclusos</li></ul>
+          <a href="#reserva" data-servico="Buffet completo">Pedir orçamento do buffet</a>
+        </div>
+      </article>
+      <article class="servico">
+        <svg class="arte" role="img" aria-label="Ilustração de uma festa com mesa e convidados"><use href="#ill-evento"/></svg>
+        <div>
+          <span class="tag">Mais pedido</span>
+          <h3>Eventos de empresa</h3>
+          <p>Para confraternizações. Cuidamos de toda a parte da comida para o seu time só aproveitar.</p>
+          <ul><li><svg class="ico"><use href="#i-check"/></svg>Para até 500 pessoas</li><li><svg class="ico"><use href="#i-check"/></svg>Faturamento para CNPJ</li></ul>
+          <a href="#reserva" data-servico="Evento de empresa">Pedir orçamento para empresa</a>
+        </div>
+      </article>
+      <article class="servico">
+        <svg class="arte" role="img" aria-label="Ilustração de panela de feijoada e bolsa de entrega"><use href="#ill-panela"/></svg>
+        <div>
+          <h3>Kits delivery</h3>
+          <p>Só a comida, sem equipe. Entregamos a feijoada pronta e quente, em embalagens térmicas, no seu endereço.</p>
+          <ul><li><svg class="ico"><use href="#i-check"/></svg>Kits para 10 a 20 pessoas</li><li><svg class="ico"><use href="#i-check"/></svg>Chega pronta para servir</li></ul>
+          <a href="#reserva" data-servico="Kit delivery">Pedir orçamento do kit</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec passos-sec">
+  <div class="wrap">
+    <h2>Como reservar</h2>
+    <ol class="passos">
+      <li><h3>Conte sobre a festa</h3><p>Preencha a reserva com data, número de convidados e local.</p></li>
+      <li><h3>Receba o orçamento</h3><p>Respondemos pelo WhatsApp com valores e o que está incluso.</p></li>
+      <li><h3>Confirme a data</h3><p>Com tudo combinado, sua data fica reservada na nossa agenda.</p></li>
+      <li><h3>Aproveite</h3><p>No dia, chegamos antes, montamos o buffet e servimos seus convidados.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CARDÁPIO + PEDIDO -->
+<section class="sec" id="cardapio">
+  <div class="wrap">
+    <h2>Cardápio</h2>
+    <p class="intro">O que vai na panela e os tamanhos para pedir em casa. Monte o pedido ao lado e envie direto pelo WhatsApp.</p>
+    <div class="cardapio-grid">
+      <div class="ingred">
+        <h3><svg class="ico"><use href="#i-pot"/></svg>A feijoada</h3>
+        <ul>
+          <li><b>Carnes nobres</b><span>Carne seca, lombo, costelinha suína e paio de primeira.</span></li>
+          <li><b>Carnes tradicionais (opcional)</b><span>Orelha, pé e rabo, que podem ser servidos separados.</span></li>
+          <li><b>Feijão preto selecionado</b><span>Caldo grosso e encorpado, temperado com alho, louro e os segredos da casa.</span></li>
+        </ul>
+        <h3>Acompanhamentos</h3>
+        <ul>
+          <li><b>Arroz branco</b><span>Soltinho, feito na hora.</span></li>
+          <li><b>Farofa crocante</b><span>Farinha de mandioca especial, bacon e manteiga de garrafa.</span></li>
+          <li><b>Couve e laranja</b><span>Couve refogada no alho e óleo, com fatias de laranja fresca.</span></li>
+        </ul>
+        <p class="nota">Feijoada vegana e pratos infantis sob consulta.</p>
+      </div>
+
+      <aside class="pedido" aria-label="Montar pedido">
+        <h3>Monte seu pedido</h3>
+        <p class="sub">Escolha as quantidades e clique em continuar para informar endereço e pagamento.</p>
+        <div class="abas" role="tablist">
+          <button role="tab" aria-selected="true" data-aba="feijoada">Feijoada</button>
+          <button role="tab" aria-selected="false" data-aba="mocoto">Mocotó</button>
+        </div>
+        <ul class="itens" id="itens"></ul>
+        <div class="calc" id="calc">
+          <label for="pessoas" style="margin:0;font-weight:600">Quantas pessoas vão comer?</label>
+          <input type="number" id="pessoas" min="1" max="200" inputmode="numeric" placeholder="Ex: 8">
+          <button type="button" id="sugerir">Sugerir feijoada</button>
+        </div>
+        <div class="total"><span id="resumo-qtd">Nenhum item</span><output id="total">R$ 0,00</output></div>
+        <button class="btn btn-zap" id="enviar-pedido" disabled>Continuar pedido</button>
+        <a class="link-ext" href="https://feijoadadojulio.pedizap.com.br/" target="_blank" rel="noopener">Prefere o cardápio digital completo? Abrir no PediZap <svg class="ico"><use href="#i-ext"/></svg></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="sec galeria-sec" id="galeria">
+  <div class="wrap">
+    <h2>Nossos eventos</h2>
+    <p class="intro">Um pouco do que levamos para o seu evento. Imagens ilustrativas.</p>
+    <!-- Para usar fotos de verdade: troque o <svg ...> de um item por <img src="fotos/minha-foto.jpg" alt="descrição"> -->
+    <div class="galeria">
+      <button class="midia" data-arte="ill-prato" data-titulo="Feijoada completa">
+        <svg class="arte" role="img" aria-label="Ilustração: Feijoada completa"><use href="#ill-prato"/></svg>
+        <div class="leg"><b>Feijoada completa</b><span>Carnes nobres, arroz, couve, farofa e laranja.</span></div>
+      </button>
+      <button class="midia" data-arte="ill-buffet" data-titulo="Buffet montado">
+        <svg class="arte" role="img" aria-label="Ilustração: Buffet montado"><use href="#ill-buffet"/></svg>
+        <div class="leg"><b>Buffet montado</b><span>Rechauds quentinhos prontos para servir.</span></div>
+      </button>
+      <button class="midia" data-arte="ill-evento" data-titulo="Festas e confraternizações">
+        <svg class="arte" role="img" aria-label="Ilustração: Festas e confraternizações"><use href="#ill-evento"/></svg>
+        <div class="leg"><b>Festas e confraternizações</b><span>Mesa farta para aniversários, casamentos e empresas.</span></div>
+      </button>
+      <button class="midia" data-arte="ill-acomp" data-titulo="Acompanhamentos">
+        <svg class="arte" role="img" aria-label="Ilustração: Acompanhamentos"><use href="#ill-acomp"/></svg>
+        <div class="leg"><b>Acompanhamentos</b><span>Arroz, farofa, couve e laranja, como manda a tradição.</span></div>
+      </button>
+      <button class="midia" data-arte="ill-panela" data-titulo="Delivery">
+        <svg class="arte" role="img" aria-label="Ilustração: Delivery"><use href="#ill-panela"/></svg>
+        <div class="leg"><b>Delivery</b><span>Panela cheia e bolsa térmica até a sua casa.</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<dialog class="pronto" id="pronto" aria-labelledby="pronto-titulo">
+  <button class="fechar-pronto" id="fechar-pronto" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+  <h3 id="pronto-titulo">Pedido pronto</h3>
+  <p id="pronto-texto">Falta só um passo: enviar para a gente no WhatsApp.</p>
+  <div class="pronto-acoes">
+    <a class="btn btn-zap" id="pronto-zap" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Enviar no WhatsApp</a>
+    <button type="button" class="btn btn-lar" id="pronto-share" hidden>Enviar o PDF no WhatsApp</button>
+    <button type="button" class="btn btn-linha" id="pronto-acompanhar" hidden>Acompanhar meu pedido</button>
+    <a class="btn btn-linha" id="pronto-pdf" download>Baixar PDF</a>
+  </div>
+  <p class="aviso" id="pronto-dica"></p>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Visualizar mídia">
+  <button class="fechar" id="fechar-lightbox" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div id="lightbox-conteudo"></div>
+  <p id="lightbox-titulo"></p>
+</dialog>
+
+<!-- RESERVA / ORÇAMENTO -->
+<section class="sec reserva-sec" id="reserva">
+  <div class="wrap">
+    <h2>Peça agora ou reserve seu evento</h2>
+    <p class="intro">Preencha em um minuto. Ao final, geramos um PDF com todos os detalhes e abrimos o WhatsApp com tudo escrito. Para eventos, reserve com antecedência: fins de semana e feriados costumam lotar.</p>
+    <div class="reserva-grid">
+      <div>
+        <div class="canais">
+          <a class="canal zap" href="https://wa.me/559884299219?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20meu%20evento." target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg><div><b>Chamar no WhatsApp</b><span>(98) 8429-9219</span></div></a>
+          <a class="canal" href="https://www.instagram.com/feijoadadojulio/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg><div><b>Instagram</b><span>Fotos e vídeos dos últimos eventos</span></div></a>
+          <a class="canal" href="https://facebook.com/feijoadadojulio" target="_blank" rel="noopener"><svg class="ico"><use href="#i-face"/></svg><div><b>Facebook</b><span>Novidades e avaliações</span></div></a>
+          <a class="canal" href="https://feijoadadojulio.pedizap.com.br/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg><div><b>Cardápio digital</b><span>Pedidos pelo PediZap</span></div></a>
+        </div>
+        <div class="info">
+          <p><svg class="ico"><use href="#i-pin"/></svg>Atendemos São Luís e toda a Região Metropolitana.</p>
+          <p><svg class="ico"><use href="#i-zap"/></svg><a href="https://wa.me/559884299219" target="_blank" rel="noopener" style="color:#fff;font-weight:700">(98) 8429-9219</a></p>
+          <p><svg class="ico"><use href="#i-clock"/></svg>Atendimento: segunda a sexta, 9h às 18h; sábado, 9h às 14h.</p>
+          <p><svg class="ico"><use href="#i-cal"/></svg>Eventos: sábados, domingos e feriados.</p>
+        </div>
+      </div>
+
+      <div>
+      <div class="abas modo" role="tablist" aria-label="Tipo de pedido">
+        <button type="button" role="tab" aria-selected="true" data-modo="entrega">Pedido para entrega</button>
+        <button type="button" role="tab" aria-selected="false" data-modo="evento">Evento / buffet</button>
+      </div>
+
+      <!-- PEDIDO PARA ENTREGA -->
+      <form class="cartao" id="form-entrega" novalidate>
+        <fieldset>
+          <legend>Seu pedido</legend>
+          <div id="resumo-entrega" class="resumo"></div>
+          <a href="#cardapio" class="alterar">Escolher ou alterar itens no cardápio</a>
+        </fieldset>
+
+        <fieldset>
+          <legend>Quando entregar</legend>
+          <div class="chips">
+            <label><input type="radio" name="quando" value="agora" checked><span>O quanto antes</span></label>
+            <label><input type="radio" name="quando" value="agendar"><span>Agendar horário</span></label>
+          </div>
+          <div class="campos" id="agendar-campos" hidden style="margin-top:14px">
+            <div><label for="e-data">Dia</label><input type="date" id="e-data"></div>
+            <div><label for="e-hora">Horário</label><input type="time" id="e-hora"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Endereço de entrega</legend>
+          <div class="campos">
+            <div class="cheio"><label for="e-rua">Rua e número</label><input type="text" id="e-rua" autocomplete="address-line1" placeholder="Ex: Rua das Flores, 120" required></div>
+            <div><label for="e-bairro">Bairro</label><input type="text" id="e-bairro" placeholder="Ex: Cohama" required></div>
+            <div><label for="e-cidade">Cidade</label><input type="text" id="e-cidade" value="São Luís" autocomplete="address-level2"></div>
+            <div><label for="e-local">Tipo de local</label>
+              <select id="e-local"><option>Casa</option><option>Apartamento</option><option>Condomínio</option><option>Empresa</option><option>Outro</option></select></div>
+            <div><label for="e-ref">Referência <small>(opcional)</small></label><input type="text" id="e-ref" placeholder="Ex: perto da praça"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pagamento</legend>
+          <div class="chips">
+            <label><input type="radio" name="pagamento" value="Pix"><span>Pix</span></label>
+            <label><input type="radio" name="pagamento" value="Dinheiro"><span>Dinheiro</span></label>
+            <label><input type="radio" name="pagamento" value="Cartão de crédito"><span>Cartão de crédito</span></label>
+            <label><input type="radio" name="pagamento" value="Cartão de débito"><span>Cartão de débito</span></label>
+          </div>
+          <div id="troco-campo" hidden style="margin-top:14px;max-width:240px">
+            <label for="e-troco">Troco para quanto? <small>(opcional)</small></label>
+            <input type="text" id="e-troco" inputmode="decimal" placeholder="Ex: R$ 100">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Seus dados</legend>
+          <div class="campos">
+            <div><label for="e-nome">Nome</label><input type="text" id="e-nome" autocomplete="name" placeholder="Seu nome" required></div>
+            <div><label for="e-tel">WhatsApp</label><input type="tel" id="e-tel" autocomplete="tel" placeholder="(98) 90000-0000" required></div>
+            <div class="cheio"><label for="e-obs">Observações <small>(opcional)</small></label><textarea id="e-obs" placeholder="Ex: sem pimenta, tocar o interfone 2…"></textarea></div>
+          </div>
+        </fieldset>
+
+        <p class="erro" id="erro-entrega" role="alert"></p>
+        <button type="submit" class="btn btn-zap"><svg class="ico"><use href="#i-zap"/></svg>Finalizar pedido</button>
+        <p class="aviso" style="text-align:center;margin-top:10px">A taxa de entrega é combinada no WhatsApp.</p>
+      </form>
+
+      <!-- EVENTO -->
+      <form class="cartao" id="form-reserva" novalidate hidden>
+        <fieldset>
+          <legend>O evento</legend>
+          <div class="campos">
+            <div class="cheio">
+              <label for="tipo">Tipo de evento</label>
+              <select id="tipo" required>
+                <option value="">Escolha…</option>
+                <option>Aniversário</option>
+                <option>Casamento</option>
+                <option>Confraternização de empresa</option>
+                <option>Feijoada com samba</option>
+                <option>Batizado / chá / formatura</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div>
+              <label for="data">Data</label>
+              <input type="date" id="data" required>
+              <p class="aviso" id="aviso-data"></p>
+            </div>
+            <div>
+              <label for="hora">Horário <small>(opcional)</small></label>
+              <input type="time" id="hora">
+            </div>
+            <div>
+              <label for="convidados">Convidados</label>
+              <input type="number" id="convidados" min="1" inputmode="numeric" placeholder="Ex: 50" required>
+            </div>
+            <div>
+              <label for="servico">Serviço</label>
+              <select id="servico">
+                <option>Buffet completo</option>
+                <option>Evento de empresa</option>
+                <option>Kit delivery</option>
+                <option>Apenas a feijoada</option>
+                <option>Ainda não sei</option>
+              </select>
+            </div>
+            <div>
+              <label for="local">Tipo de local</label>
+              <select id="local">
+                <option>Casa</option>
+                <option>Salão de festas</option>
+                <option>Chácara / sítio</option>
+                <option>Empresa</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div>
+              <label for="endereco">Bairro e cidade</label>
+              <input type="text" id="endereco" placeholder="Ex: Renascença, São Luís" autocomplete="address-level2">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Extras <small style="font:400 .9rem var(--corpo);color:var(--suave)">(sob consulta)</small></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="extra" value="Carnes tradicionais separadas (orelha, pé, rabo)"><span>Carnes tradicionais à parte</span></label>
+            <label><input type="checkbox" name="extra" value="Mocotó"><span>Mocotó</span></label>
+            <label><input type="checkbox" name="extra" value="Opção vegana"><span>Opção vegana</span></label>
+            <label><input type="checkbox" name="extra" value="Pratos infantis"><span>Pratos infantis</span></label>
+            <label><input type="checkbox" name="extra" value="Nota fiscal para CNPJ"><span>Nota para CNPJ</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Seus dados</legend>
+          <div class="campos">
+            <div>
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" autocomplete="name" placeholder="Seu nome" required>
+            </div>
+            <div>
+              <label for="telefone">WhatsApp</label>
+              <input type="tel" id="telefone" autocomplete="tel" placeholder="(98) 90000-0000" required>
+            </div>
+            <div class="cheio">
+              <label for="pag-evento">Forma de pagamento preferida <small>(opcional)</small></label>
+              <select id="pag-evento"><option value="">A combinar</option><option>Pix</option><option>Transferência</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>Boleto / faturamento CNPJ</option></select>
+            </div>
+            <div class="cheio">
+              <label for="obs">Observações <small>(opcional)</small></label>
+              <textarea id="obs" placeholder="Preferências, restrições, se o local tem cozinha…"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="submit" class="btn btn-zap"><svg class="ico"><use href="#i-zap"/></svg>Finalizar reserva</button>
+        <p class="aviso" style="text-align:center;margin-top:10px">A data só fica confirmada depois da nossa resposta.</p>
+      </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="sec" id="duvidas">
+  <div class="wrap">
+    <h2>Dúvidas frequentes</h2>
+    <div class="faq">
+      <details><summary>Qual o mínimo de convidados para o buffet?<svg class="ico"><use href="#i-down"/></svg></summary><p>O buffet completo atende a partir de 30 pessoas. Para menos gente, os kits delivery e os tamanhos do cardápio costumam ser a melhor opção.</p></details>
+      <details><summary>O que está incluso no buffet completo?<svg class="ico"><use href="#i-down"/></svg></summary><p>A feijoada, os acompanhamentos (arroz, couve, farofa e laranja), rechauds, louças e a equipe de cozinheiros e garçons.</p></details>
+      <details><summary>Quais regiões vocês atendem?<svg class="ico"><use href="#i-down"/></svg></summary><p>São Luís e toda a Região Metropolitana. Para outros locais, fale com a gente pelo WhatsApp.</p></details>
+      <details><summary>Em quais dias acontecem os eventos?<svg class="ico"><use href="#i-down"/></svg></summary><p>Sábados, domingos e feriados. Para outros dias, consulte a disponibilidade pelo WhatsApp.</p></details>
+      <details><summary>Com quanto tempo de antecedência devo reservar?<svg class="ico"><use href="#i-down"/></svg></summary><p>Quanto antes, melhor, principalmente para fins de semana e feriados. Mande a data pela reserva e respondemos se ela está livre.</p></details>
+      <details><summary>Tem opção vegana ou para crianças?<svg class="ico"><use href="#i-down"/></svg></summary><p>Sim, feijoada vegana e pratos infantis sob consulta. Marque nos extras da reserva.</p></details>
+      <details><summary>Vocês emitem nota para empresa?<svg class="ico"><use href="#i-down"/></svg></summary><p>Sim, fazemos faturamento para CNPJ em eventos de empresa.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="#inicio" class="marca"><svg class="ico"><use href="#i-pot"/></svg>Feijoada do Julio</a>
+        <p style="max-width:40ch">Feijoada tradicional para eventos, empresas e delivery em São Luís e região.</p>
+        <div class="redes">
+          <a href="https://wa.me/559884299219" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-zap"/></svg></a>
+          <a href="https://www.instagram.com/feijoadadojulio/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+          <a href="https://facebook.com/feijoadadojulio" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-face"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="#eventos">Eventos e serviços</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#reserva">Reservar data</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li>Segunda a sexta: 9h às 18h</li>
+          <li>Sábado: 9h às 14h</li>
+          <li style="margin-top:10px;color:var(--laranja)">Eventos: sábados, domingos e feriados</li>
+          <li style="margin-top:10px"><a href="https://wa.me/559884299219" target="_blank" rel="noopener">WhatsApp: (98) 8429-9219</a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Coloque o CNPJ real aqui quando tiver: <p>CNPJ: 00.000.000/0001-00</p> -->
+    <p class="copy">© <span id="ano">2026</span> Feijoada do Julio. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<dialog class="pronto" id="acompanhar" aria-labelledby="acomp-titulo">
+  <button class="fechar-pronto" id="fechar-acomp" aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+  <h3 id="acomp-titulo">Seu pedido</h3>
+  <p id="acomp-sub" class="aviso"></p>
+  <ol class="etapas" id="acomp-etapas"></ol>
+  <p id="acomp-desc" class="acomp-desc" aria-live="polite"></p>
+  <details class="acomp-itens"><summary>Ver itens e endereço</summary><div id="acomp-detalhes"></div></details>
+  <div id="acomp-cancelar-area">
+    <button type="button" class="btn btn-linha cancelar" id="acomp-cancelar">Cancelar pedido</button>
+    <div id="acomp-confirmar" hidden>
+      <p><b>Tem certeza que quer cancelar?</b></p>
+      <label for="acomp-motivo">Motivo <small>(opcional)</small></label>
+      <select id="acomp-motivo"><option value="">Prefiro não dizer</option><option>Mudei de ideia</option><option>Pedi errado</option><option>Demora na entrega</option><option>Outro motivo</option></select>
+      <div class="acomp-botoes"><button type="button" class="btn btn-linha" id="acomp-voltar">Voltar</button><button type="button" class="btn cancelar-sim" id="acomp-sim">Sim, cancelar</button></div>
+    </div>
+  </div>
+  <p class="aviso" id="acomp-nao-cancela" hidden>Seu pedido já está em preparo e não pode mais ser cancelado pelo site. Se precisar, fale com a gente no WhatsApp.</p>
+  <a class="btn btn-zap" id="acomp-zap" target="_blank" rel="noopener" style="width:100%;margin-top:12px"><svg class="ico"><use href="#i-zap"/></svg>Falar sobre este pedido</a>
+</dialog>
+
+<button class="barra-pedido" id="barra-pedido" hidden><span class="ponto"></span><span id="barra-texto"></span><b>Acompanhar</b></button>
+
+<a class="zap-flutuante" href="https://wa.me/559884299219?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ico"><use href="#i-zap"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="pedidos.js"></script>
+<script>
+/* =========================================================
+   CONFIGURAÇÃO: troque aqui o número e os preços.
+   O número vai no formato 55 + DDD + número, só dígitos.
+   ========================================================= */
+const WHATSAPP = "559884299219";
+const CARDAPIO = {
+  feijoada: [
+    { id: "fp",  nome: "Feijoada completa P", desc: "Individual", preco: 35 },
+    { id: "fm",  nome: "Feijoada completa M", desc: "Serve 3 pessoas", preco: 64, destaque: "Mais vendido" },
+    { id: "fg",  nome: "Feijoada completa G", desc: "Serve 6 pessoas", preco: 120 },
+    { id: "fpc", nome: "Feijoada porção 500 ml", desc: "Só a feijoada, sem acompanhamentos", preco: 25 }
+  ],
+  mocoto: [
+    { id: "mp",  nome: "Mocotó P", desc: "500 ml", preco: 30 },
+    { id: "mm",  nome: "Mocotó completo M", desc: "1000 ml, ideal para dividir", preco: 60 },
+    { id: "mg",  nome: "Mocotó completo G", desc: "1500 ml", preco: 120 },
+    { id: "mpc", nome: "Mocotó porção", desc: "Sem acompanhamentos", preco: 25 }
+  ]
+};
+/* ========================================================= */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const abrirZap = texto => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+function aviso(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => t.classList.remove("on"), 4000); }
+/* Se alguma imagem não carregar, esconde o texto quebrado */
+document.querySelectorAll("img").forEach(img => { const q = () => img.classList.add("quebrada"); if (img.complete && !img.naturalWidth && img.src) q(); img.addEventListener("error", q); });
+$("#ano").textContent = new Date().getFullYear();
+
+/* Menu do celular */
+const menu = $("#menu"), btnMenu = $("#abrir-menu");
+btnMenu.addEventListener("click", () => {
+  const aberto = menu.classList.toggle("aberto");
+  btnMenu.setAttribute("aria-expanded", aberto);
+});
+menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("aberto"); btnMenu.setAttribute("aria-expanded", false); } });
+
+/* Destaca no menu a seção visível */
+const links = $$(".menu a[href^='#']:not(.btn)");
+const obs = new IntersectionObserver(entradas => {
+  entradas.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + en.target.id)); });
+}, { rootMargin: "-45% 0px -50% 0px" });
+links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) obs.observe(s); });
+
+/* ---------- Pedido (carrinho) ---------- */
+const carrinho = {};
+let abaAtual = "feijoada";
+const todosItens = [...CARDAPIO.feijoada, ...CARDAPIO.mocoto];
+
+function desenharItens(){
+  $("#itens").innerHTML = CARDAPIO[abaAtual].map(i => `
+    <li class="item">
+      <div><b>${i.nome}${i.destaque ? `<span class="tag-mini">${i.destaque}</span>` : ""}</b><small>${i.desc}</small></div>
+      <span class="preco">${brl(i.preco)}</span>
+      <div class="qtd">
+        <button type="button" data-menos="${i.id}" aria-label="Tirar ${i.nome}"><svg class="ico"><use href="#i-minus"/></svg></button>
+        <output aria-live="polite">${carrinho[i.id] || 0}</output>
+        <button type="button" data-mais="${i.id}" aria-label="Adicionar ${i.nome}"><svg class="ico"><use href="#i-plus"/></svg></button>
+      </div>
+    </li>`).join("");
+  $("#calc").style.display = abaAtual === "feijoada" ? "" : "none";
+  atualizarTotal();
+}
+function atualizarTotal(){
+  let total = 0, qtd = 0;
+  todosItens.forEach(i => { const q = carrinho[i.id] || 0; total += q * i.preco; qtd += q; });
+  $("#total").textContent = brl(total);
+  $("#resumo-qtd").textContent = qtd ? `${qtd} ${qtd === 1 ? "item" : "itens"}` : "Nenhum item";
+  $("#enviar-pedido").disabled = qtd === 0;
+  desenharResumo();
+}
+function itensEscolhidos(){
+  return todosItens.filter(i => carrinho[i.id]).map(i => ({ qtd: carrinho[i.id], nome: i.nome, desc: i.desc, valor: carrinho[i.id] * i.preco }));
+}
+function desenharResumo(){
+  const el = $("#resumo-entrega"); if (!el) return;
+  const itens = itensEscolhidos();
+  if (!itens.length) { el.innerHTML = '<p class="vazio">Nenhum item ainda. Escolha no cardápio acima.</p>'; return; }
+  const total = itens.reduce((s, i) => s + i.valor, 0);
+  el.innerHTML = "<ul>" + itens.map(i => `<li><span>${i.qtd}x ${i.nome}</span><span>${brl(i.valor)}</span></li>`).join("") +
+    `<li class="tot"><span>Total (sem entrega)</span><span>${brl(total)}</span></li></ul>`;
+}
+$("#itens").addEventListener("click", e => {
+  const mais = e.target.closest("[data-mais]"), menos = e.target.closest("[data-menos]");
+  if (mais) carrinho[mais.dataset.mais] = (carrinho[mais.dataset.mais] || 0) + 1;
+  if (menos) carrinho[menos.dataset.menos] = Math.max(0, (carrinho[menos.dataset.menos] || 0) - 1);
+  if (mais || menos) desenharItens();
+});
+$$(".abas button[data-aba]").forEach(b => b.addEventListener("click", () => {
+  abaAtual = b.dataset.aba;
+  $$(".abas button[data-aba]").forEach(x => x.setAttribute("aria-selected", x === b));
+  desenharItens();
+}));
+
+/* Sugere a combinação mais barata de G (6), M (3) e P (1) para N pessoas */
+$("#sugerir").addEventListener("click", () => {
+  const n = parseInt($("#pessoas").value, 10);
+  if (!n || n < 1) { $("#pessoas").focus(); return; }
+  if (n > 30) { aviso("Para mais de 30 pessoas, veja o buffet ou os kits. Abrindo a reserva."); location.hash = "#reserva"; $("#convidados").value = n; return; }
+  let melhor = null;
+  for (let g = 0; g <= Math.ceil(n / 6); g++)
+    for (let m = 0; m <= Math.ceil(n / 3); m++) {
+      const p = Math.max(0, n - g * 6 - m * 3);
+      const custo = g * 120 + m * 64 + p * 35;
+      if (!melhor || custo < melhor.custo) melhor = { g, m, p, custo };
+    }
+  carrinho.fg = melhor.g; carrinho.fm = melhor.m; carrinho.fp = melhor.p;
+  desenharItens();
+  aviso(`Sugestão para ${n} ${n === 1 ? "pessoa" : "pessoas"} adicionada ao pedido.`);
+});
+
+$("#enviar-pedido").addEventListener("click", () => {
+  trocarModo("entrega");
+  $("#reserva").scrollIntoView();
+  setTimeout(() => $("#e-rua").focus({ preventScroll: true }), 500);
+});
+desenharItens();
+
+/* ---------- Atalhos de evento/serviço preenchem a reserva ---------- */
+$$("[data-evento]").forEach(b => b.addEventListener("click", () => {
+  trocarModo("evento");
+  $("#tipo").value = b.dataset.evento;
+  $("#reserva").scrollIntoView();
+  setTimeout(() => $("#data").focus({ preventScroll: true }), 500);
+}));
+$$("[data-servico]").forEach(a => a.addEventListener("click", () => { trocarModo("evento"); $("#servico").value = a.dataset.servico; }));
+$$('a[href="#reserva"]').forEach(a => a.addEventListener("click", () => trocarModo("evento")));
+
+/* ---------- Entrega x Evento ---------- */
+function trocarModo(modo){
+  $$(".modo button").forEach(b => b.setAttribute("aria-selected", b.dataset.modo === modo));
+  $("#form-entrega").hidden = modo !== "entrega";
+  $("#form-reserva").hidden = modo !== "evento";
+}
+$$(".modo button").forEach(b => b.addEventListener("click", () => trocarModo(b.dataset.modo)));
+
+/* ---------- Reserva ---------- */
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$("#data").min = iso(hoje);
+const feriadosFixos = ["01-01","04-21","05-01","09-07","10-12","11-02","11-15","11-20","12-25","09-08","07-28"]; // nacionais + São Luís/MA
+$("#data").addEventListener("change", () => {
+  const v = $("#data").value; const el = $("#aviso-data");
+  if (!v) { el.textContent = ""; return; }
+  const d = new Date(v + "T12:00:00");
+  const dia = d.getDay();
+  const feriado = feriadosFixos.includes(v.slice(5));
+  const dias = Math.round((d - hoje) / 864e5);
+  if (dia === 0 || dia === 6 || feriado) el.textContent = dias < 15 ? "Data de evento bem próxima. Envie logo para confirmarmos." : "Ótimo, é dia de evento.";
+  else el.textContent = "Dia útil: vamos confirmar a disponibilidade com você.";
+});
+
+$("#form-reserva").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = id => $("#" + id).value.trim();
+  const faltando = [["tipo","o tipo de evento"],["data","a data"],["convidados","o número de convidados"],["nome","seu nome"],["telefone","seu WhatsApp"]].filter(([id]) => !f(id));
+  if (faltando.length) {
+    $("#erro").textContent = "Falta preencher " + faltando.map(x => x[1]).join(", ") + ".";
+    $("#" + faltando[0][0]).focus(); return;
+  }
+  if (f("data") < $("#data").min) { $("#erro").textContent = "Escolha uma data a partir de hoje."; $("#data").focus(); return; }
+  $("#erro").textContent = "";
+  const dataBr = new Date(f("data") + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+  const extras = $$("input[name=extra]:checked").map(c => c.value);
+  const msg = [
+    "*Pedido de reserva | Feijoada do Julio*",
+    "",
+    `*Evento:* ${f("tipo")}`,
+    `*Data:* ${dataBr}${f("hora") ? " às " + f("hora") : ""}`,
+    `*Convidados:* ${f("convidados")}`,
+    `*Serviço:* ${f("servico")}`,
+    `*Local:* ${f("local")}${f("endereco") ? " – " + f("endereco") : ""}`,
+    extras.length ? `*Extras:* ${extras.join(", ")}` : null,
+    "",
+    `*Nome:* ${f("nome")}`,
+    `*WhatsApp:* ${f("telefone")}`,
+    f("obs") ? `*Observações:* ${f("obs")}` : null,
+    "",
+    "Essa data está disponível?"
+  ].filter(l => l !== null).join("\n");
+  const numero = numeroPedido("E");
+  const pdf = gerarPDF({
+    titulo: "Reserva de evento", numero,
+    blocos: [
+      { titulo: "Evento", linhas: [["Tipo", f("tipo")], ["Data", dataBr + (f("hora") ? " às " + f("hora") : "")], ["Convidados", f("convidados")], ["Serviço", f("servico")], ["Extras", extras.join(", ") || "Nenhum"]] },
+      { titulo: "Local", linhas: [["Tipo de local", f("local")], ["Bairro e cidade", f("endereco") || "Não informado"]] },
+      { titulo: "Cliente", linhas: [["Nome", f("nome")], ["WhatsApp", f("telefone")], ["Pagamento", f("pag-evento") || "A combinar"]] },
+      f("obs") ? { titulo: "Observações", texto: f("obs") } : null
+    ]
+  });
+  const msgFinal = msg.replace("*Pedido de reserva | Feijoada do Julio*", `*Pedido de reserva nº ${numero} | Feijoada do Julio*`)
+    .replace("\n\nEssa data", (f("pag-evento") ? `\n*Pagamento:* ${f("pag-evento")}` : "") + "\n\nEssa data");
+  mostrarPronto("Reserva pronta", numero, msgFinal, pdf, `reserva-${numero}.pdf`);
+});
+
+/* ---------- Pedido para entrega ---------- */
+$("#e-data").min = iso(hoje); $("#e-data").value = iso(hoje);
+$$("input[name=quando]").forEach(r => r.addEventListener("change", () => { $("#agendar-campos").hidden = $("input[name=quando]:checked").value !== "agendar"; }));
+$$("input[name=pagamento]").forEach(r => r.addEventListener("change", () => { $("#troco-campo").hidden = $("input[name=pagamento]:checked").value !== "Dinheiro"; }));
+
+$("#form-entrega").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = id => $("#" + id).value.trim();
+  const itens = itensEscolhidos();
+  const pag = $("input[name=pagamento]:checked");
+  const agendar = $("input[name=quando]:checked").value === "agendar";
+  const falta = [];
+  if (!itens.length) falta.push("os itens (escolha no cardápio)");
+  if (agendar && !f("e-hora")) falta.push("o horário da entrega");
+  if (!f("e-rua")) falta.push("rua e número");
+  if (!f("e-bairro")) falta.push("o bairro");
+  if (!pag) falta.push("a forma de pagamento");
+  if (!f("e-nome")) falta.push("seu nome");
+  if (!f("e-tel")) falta.push("seu WhatsApp");
+  if (falta.length) { $("#erro-entrega").textContent = "Falta informar " + falta.join(", ") + "."; return; }
+  $("#erro-entrega").textContent = "";
+
+  const total = itens.reduce((s, i) => s + i.valor, 0);
+  const quando = agendar
+    ? new Date(f("e-data") + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" }) + " às " + f("e-hora")
+    : "O quanto antes";
+  const pagamento = pag.value + (pag.value === "Dinheiro" && f("e-troco") ? ` (troco para ${f("e-troco")})` : "");
+  const endereco = `${f("e-rua")}, ${f("e-bairro")}, ${f("e-cidade") || "São Luís"}`;
+  const numero = numeroPedido("P");
+
+  const msg = [
+    `*Pedido nº ${numero} | Feijoada do Julio*`, "",
+    ...itens.map(i => `• ${i.qtd}x ${i.nome}: ${brl(i.valor)}`),
+    `*Total: ${brl(total)}* (sem a entrega)`, "",
+    `*Entrega:* ${quando}`,
+    `*Endereço:* ${endereco}`,
+    `*Tipo de local:* ${f("e-local")}`,
+    f("e-ref") ? `*Referência:* ${f("e-ref")}` : null,
+    `*Pagamento:* ${pagamento}`, "",
+    `*Nome:* ${f("e-nome")}`,
+    `*WhatsApp:* ${f("e-tel")}`,
+    f("e-obs") ? `*Observações:* ${f("e-obs")}` : null
+  ].filter(l => l !== null).join("\n");
+
+  const pdf = gerarPDF({
+    titulo: "Pedido para entrega", numero,
+    blocos: [
+      { titulo: "Itens", tabela: itens, total },
+      { titulo: "Entrega", linhas: [["Quando", quando], ["Endereço", `${f("e-rua")}`], ["Bairro", f("e-bairro")], ["Cidade", f("e-cidade") || "São Luís"], ["Tipo de local", f("e-local")], ["Referência", f("e-ref") || "-"]] },
+      { titulo: "Pagamento", linhas: [["Forma", pagamento], ["Taxa de entrega", "A combinar"]] },
+      { titulo: "Cliente", linhas: [["Nome", f("e-nome")], ["WhatsApp", f("e-tel")]] },
+      f("e-obs") ? { titulo: "Observações", texto: f("e-obs") } : null
+    ]
+  });
+  // salva o pedido para o cliente acompanhar (se o sistema de pedidos estiver ativo)
+  let idPedido = null;
+  if (window.Pedidos) {
+    const botao = $("#form-entrega button[type=submit]");
+    botao.disabled = true;
+    try {
+      idPedido = await Pedidos.criar({
+        numero, itens, total, quando, pagamento,
+        endereco: { rua: f("e-rua"), bairro: f("e-bairro"), cidade: f("e-cidade") || "São Luís", local: f("e-local"), referencia: f("e-ref") },
+        cliente: { nome: f("e-nome"), whatsapp: f("e-tel") },
+        observacoes: f("e-obs")
+      });
+      guardarMeuPedido(idPedido);
+    } catch (erro) {
+      console.error(erro);
+      aviso("Não deu para registrar o acompanhamento agora, mas seu pedido pode ser enviado pelo WhatsApp normalmente.");
+    } finally { botao.disabled = false; }
+  }
+  const msgFinal = idPedido ? msg + `\n\nAcompanhe o pedido: ${linkPedido(idPedido)}` : msg;
+  mostrarPronto("Pedido pronto", numero, msgFinal, pdf, `pedido-${numero}.pdf`, idPedido);
+});
+
+/* ---------- Tela final: WhatsApp + PDF ---------- */
+function numeroPedido(prefixo){
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  return `${prefixo}${z(d.getDate())}${z(d.getMonth() + 1)}-${z(d.getHours())}${z(d.getMinutes())}${z(Math.floor(Math.random() * 100))}`;
+}
+let urlPdfAnterior;
+function mostrarPronto(titulo, numero, msg, pdfBytes, nomeArquivo, idPedido){
+  const blob = new Blob([pdfBytes], { type: "application/pdf" });
+  if (urlPdfAnterior) URL.revokeObjectURL(urlPdfAnterior);
+  urlPdfAnterior = URL.createObjectURL(blob);
+  $("#pronto-titulo").textContent = titulo;
+  $("#pronto-zap").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  $("#pronto-pdf").href = urlPdfAnterior;
+  $("#pronto-pdf").download = nomeArquivo;
+  const arquivo = new File([blob], nomeArquivo, { type: "application/pdf" });
+  const podeCompartilhar = !!(navigator.canShare && navigator.canShare({ files: [arquivo] }));
+  $("#pronto-share").hidden = !podeCompartilhar;
+  $("#pronto-share").onclick = () => navigator.share({ files: [arquivo], title: nomeArquivo, text: `PDF do ${titulo.toLowerCase()} nº ${numero}` }).catch(() => {});
+  $("#pronto-texto").textContent = `Número ${numero}. Falta só enviar para a gente: toque no botão do WhatsApp e aperte enviar na conversa.`;
+  $("#pronto-dica").textContent = podeCompartilhar
+    ? "Depois, envie também o PDF com todos os detalhes pelo botão laranja."
+    : "Se quiser, baixe o PDF com todos os detalhes e anexe na conversa.";
+  $("#pronto-acompanhar").hidden = !idPedido;
+  $("#pronto-acompanhar").onclick = () => { $("#pronto").close(); abrirAcompanhamento(idPedido); };
+  $("#pronto").showModal();
+}
+$("#fechar-pronto").addEventListener("click", () => $("#pronto").close());
+
+/* ---------- Acompanhar pedido ---------- */
+const MEUS = "fj_meus_pedidos";
+const meusPedidos = () => { try { return JSON.parse(localStorage.getItem(MEUS)) || []; } catch { return []; } };
+function guardarMeuPedido(id){ const l = meusPedidos().filter(x => x !== id); l.unshift(id); localStorage.setItem(MEUS, JSON.stringify(l.slice(0, 10))); vigiarUltimo(); }
+const linkPedido = id => location.href.split(/[?#]/)[0] + "?pedido=" + encodeURIComponent(id);
+const ehFinal = s => ["entregue", "cancelado", "recusado"].includes(s);
+const hora = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const escH = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+let pararAcomp = () => {}, idAberto = null;
+function abrirAcompanhamento(id){
+  if (!window.Pedidos) return;
+  idAberto = id; pararAcomp();
+  $("#acomp-confirmar").hidden = true; $("#acomp-cancelar").hidden = false;
+  $("#acomp-sub").textContent = "Carregando…";
+  pararAcomp = Pedidos.ouvir(id, p => desenharAcomp(id, p), () => { $("#acomp-sub").textContent = "Não foi possível carregar o pedido. Verifique sua internet."; });
+  if (!$("#acompanhar").open) $("#acompanhar").showModal();
+}
+function desenharAcomp(id, p){
+  if (!p) { $("#acomp-titulo").textContent = "Pedido não encontrado"; $("#acomp-sub").textContent = "Confira o link do pedido ou fale com a gente no WhatsApp."; $("#acomp-etapas").innerHTML = ""; $("#acomp-desc").textContent = ""; $("#acomp-cancelar-area").hidden = true; return; }
+  const quando = {}; (p.historico || []).forEach(h => quando[h.status] = h.em);
+  const idx = Pedidos.ETAPAS.findIndex(e => e.id === p.status);
+  const final = Pedidos.FINAIS[p.status];
+  $("#acomp-titulo").textContent = `Pedido nº ${p.numero}`;
+  $("#acomp-sub").textContent = `Feito às ${hora(p.criadoEm)} | ${brl(p.total)} | ${p.pagamento}`;
+  $("#acomp-etapas").className = "etapas" + (final ? " encerrado" : "");
+  $("#acomp-etapas").innerHTML = Pedidos.ETAPAS.map((e, i) =>
+    `<li class="${i < idx ? "feita" : i === idx ? "atual" : ""}">${e.nome}<small>${quando[e.id] ? hora(quando[e.id]) : ""}</small></li>`).join("");
+  $("#acomp-desc").textContent = (final ? final.nome + ". " : "") + Pedidos.descStatus(p.status);
+  $("#acomp-desc").classList.toggle("ruim", !!final);
+  $("#acomp-detalhes").innerHTML = "<ul>" + p.itens.map(i => `<li>${i.qtd}x ${escH(i.nome)}</li>`).join("") + "</ul>" +
+    `<p style="margin:0">${escH(p.endereco.rua)}, ${escH(p.endereco.bairro)}, ${escH(p.endereco.cidade)}<br>Entrega: ${escH(p.quando)}</p>`;
+  const podeCancelar = Pedidos.PODE_CANCELAR.includes(p.status);
+  $("#acomp-cancelar-area").hidden = !podeCancelar;
+  $("#acomp-nao-cancela").hidden = podeCancelar || !!final || p.status === "entregue";
+  $("#acomp-zap").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+    p.status === "cancelado" ? `Olá! Cancelei o pedido nº ${p.numero} pelo site.` : `Olá! Tenho uma dúvida sobre o pedido nº ${p.numero}.`)}`;
+}
+$("#fechar-acomp").addEventListener("click", () => $("#acompanhar").close());
+$("#acompanhar").addEventListener("close", () => { pararAcomp(); pararAcomp = () => {}; });
+$("#acomp-cancelar").addEventListener("click", () => { $("#acomp-confirmar").hidden = false; $("#acomp-cancelar").hidden = true; });
+$("#acomp-voltar").addEventListener("click", () => { $("#acomp-confirmar").hidden = true; $("#acomp-cancelar").hidden = false; });
+$("#acomp-sim").addEventListener("click", async () => {
+  const b = $("#acomp-sim"); b.disabled = true;
+  try { await Pedidos.cancelar(idAberto, $("#acomp-motivo").value); aviso("Pedido cancelado."); }
+  catch (e) { aviso("Não foi possível cancelar: o pedido já entrou em preparo. Fale com a gente no WhatsApp."); }
+  finally { b.disabled = false; $("#acomp-confirmar").hidden = true; $("#acomp-cancelar").hidden = false; }
+});
+
+/* Barra "seu pedido" no rodapé enquanto houver pedido em andamento */
+let pararBarra = () => {};
+function vigiarUltimo(){
+  pararBarra();
+  const id = meusPedidos()[0];
+  $("#nav-meu-pedido").hidden = !id;
+  if (!id || !window.Pedidos) { $("#barra-pedido").hidden = true; return; }
+  pararBarra = Pedidos.ouvir(id, p => {
+    const recente = p && (!ehFinal(p.status) || Date.now() - p.historico[p.historico.length - 1].em < 2 * 3600e3);
+    $("#barra-pedido").hidden = !recente;
+    if (recente) $("#barra-texto").textContent = `Pedido nº ${p.numero}: ${Pedidos.nomeStatus(p.status)}`;
+  }, () => { $("#barra-pedido").hidden = true; });
+}
+$("#barra-pedido").addEventListener("click", () => abrirAcompanhamento(meusPedidos()[0]));
+$("#nav-meu-pedido").addEventListener("click", e => { e.preventDefault(); const id = meusPedidos()[0]; if (id) abrirAcompanhamento(id); });
+if (window.Pedidos) {
+  const idUrl = new URLSearchParams(location.search).get("pedido");
+  if (idUrl) { guardarMeuPedido(idUrl); abrirAcompanhamento(idUrl); } else vigiarUltimo();
+}
+
+/* ---------- Gerador de PDF (sem bibliotecas externas) ---------- */
+function gerarPDF({ titulo, numero, blocos }){
+  const W = 595, H = 842, M = 48;
+  const CORES = { feijao: [42,26,31], laranja: [240,138,36], couve: [47,107,63], cinza: [107,91,95], farofa: [239,226,198], branco: [255,255,255], linha: [231,221,208] };
+  const rgb = c => CORES[c].map(v => (v / 255).toFixed(3)).join(" ");
+  const especiais = { "•":149, "–":150, "—":151, "“":147, "”":148, "‘":145, "’":146, "…":133, "€":128 };
+  const win = t => [...String(t)].map(ch => { const c = ch.codePointAt(0); if (c < 128 || (c >= 160 && c < 256)) return ch; if (especiais[ch]) return String.fromCharCode(especiais[ch]); return "?"; }).join("");
+  const esc = t => win(t).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)").replace(/[\r\n]+/g, " ");
+  const larg = (t, tam, negrito) => String(t).length * tam * (negrito ? 0.56 : 0.5);
+  const quebrar = (t, tam, max) => { const out = []; let lin = ""; String(t).split(/\s+/).forEach(p => { const tent = lin ? lin + " " + p : p; if (larg(tent, tam) > max && lin) { out.push(lin); lin = p; } else lin = tent; }); if (lin) out.push(lin); return out.length ? out : [""]; };
+  const paginas = []; let ops, y;
+  const texto = (x, yy, t, tam = 10.5, negrito = false, cor = "feijao") => ops.push(`BT /${negrito ? "F2" : "F1"} ${tam} Tf ${rgb(cor)} rg ${x} ${yy} Td (${esc(t)}) Tj ET`);
+  const ret = (x, yy, w, h, cor) => ops.push(`${rgb(cor)} rg ${x} ${yy} ${w} ${h} re f`);
+  const traco = (x1, y1, x2, y2, cor = "linha") => ops.push(`${rgb(cor)} RG 0.8 w ${x1} ${y1} m ${x2} ${y2} l S`);
+  const agora = new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const novaPagina = () => {
+    ops = []; paginas.push(ops);
+    texto(M, 28, `Feijoada do Julio | WhatsApp (98) 8429-9219 | Gerado em ${agora}`, 8.5, false, "cinza");
+    if (paginas.length === 1) {
+      ret(0, H - 104, W, 104, "feijao");
+      ret(0, H - 108, W, 4, "laranja");
+      texto(M, H - 52, "Feijoada do Julio", 24, true, "branco");
+      texto(M, H - 78, titulo, 13, false, "laranja");
+      const n = "Nº " + numero; texto(W - M - larg(n, 13, true), H - 52, n, 13, true, "branco");
+      texto(W - M - larg(agora, 10), H - 78, agora, 10, false, "farofa");
+      y = H - 140;
+    } else y = H - M;
+  };
+  const garantir = h => { if (y - h < 60) novaPagina(); };
+  novaPagina();
+  blocos.filter(Boolean).forEach(b => {
+    garantir(50);
+    texto(M, y, b.titulo, 13, true, "couve"); y -= 8; traco(M, y, W - M, y, "laranja"); y -= 18;
+    if (b.linhas) b.linhas.forEach(([rot, val]) => {
+      const ls = quebrar(val, 10.5, W - 2 * M - 130);
+      garantir(ls.length * 15 + 4);
+      texto(M, y, rot, 10.5, true, "cinza");
+      ls.forEach((l, i) => texto(M + 130, y - i * 15, l, 10.5));
+      y -= ls.length * 15 + 4;
+    });
+    if (b.texto) quebrar(b.texto, 10.5, W - 2 * M).forEach(l => { garantir(15); texto(M, y, l, 10.5); y -= 15; });
+    if (b.tabela) {
+      ret(M, y - 6, W - 2 * M, 20, "farofa");
+      texto(M + 8, y, "Qtd", 10, true); texto(M + 50, y, "Item", 10, true); texto(W - M - 70, y, "Valor", 10, true);
+      y -= 24;
+      b.tabela.forEach(it => {
+        garantir(40);
+        texto(M + 8, y, it.qtd + "x", 10.5); texto(M + 50, y, it.nome, 10.5, true);
+        texto(W - M - 8 - larg(brl(it.valor), 10.5), y, brl(it.valor), 10.5);
+        texto(M + 50, y - 13, it.desc, 9, false, "cinza");
+        traco(M, y - 21, W - M, y - 21); y -= 36;
+      });
+      y -= 2;
+      const tot = brl(b.total);
+      texto(M + 50, y, "Total (sem a taxa de entrega)", 11, true);
+      texto(W - M - 8 - larg(tot, 11, true), y, tot, 11, true, "couve");
+      y -= 10;
+    }
+    y -= 18;
+  });
+  // monta o arquivo PDF
+  const objs = [];
+  const add = o => (objs.push(o), objs.length);
+  const catalogo = add(""), paginasId = add(""), f1 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"), f2 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const kids = paginas.map(p => {
+    const conteudo = p.join("\n");
+    const c = add(`<< /Length ${conteudo.length} >>\nstream\n${conteudo}\nendstream`);
+    return add(`<< /Type /Page /Parent ${paginasId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`);
+  });
+  objs[catalogo - 1] = `<< /Type /Catalog /Pages ${paginasId} 0 R >>`;
+  objs[paginasId - 1] = `<< /Type /Pages /Kids [${kids.map(k => k + " 0 R").join(" ")}] /Count ${kids.length} >>`;
+  let out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");
+  out += `trailer\n<< /Size ${objs.length + 1} /Root ${catalogo} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+
+/* ---------- Galeria ---------- */
+const lb = $("#lightbox"), lbConteudo = $("#lightbox-conteudo");
+$$(".midia").forEach(m => m.addEventListener("click", () => {
+  lbConteudo.innerHTML = `<svg class="arte" role="img" aria-label="${m.dataset.titulo}"><use href="#${m.dataset.arte}"/></svg>`;
+  $("#lightbox-titulo").textContent = m.dataset.titulo;
+  lb.showModal();
+}));
+$("#fechar-lightbox").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("close", () => { lbConteudo.innerHTML = ""; });
+</script>
+</body>
+</html>
